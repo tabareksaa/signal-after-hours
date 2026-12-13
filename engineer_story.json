@@ -1,0 +1,115 @@
+{
+  "plot": "You are in a software company learning about the backgrounds of your co-workers",
+  "scenes": {
+    "start": {
+      "text": "You are entering the main headquarters of a software company. You meet some of your fellow software engineers. Your visitor badge still reads GUEST when an alert flashes across the lobby screens.",
+      "scene_summary": "Start of the story. In a company",
+      "choices": [
+        {
+          "text": "Start talking to your co-workers",
+          "scene_key": "three-coworkers-introduce-themselves-with-real-names"
+        }
+      ]
+    },
+    "three-coworkers-introduce-themselves-with-real-names": {
+      "text": "Maya started in customer support, Deniz used to maintain railway signals, and Leila built accessibility tools before joining the release team. Tonight their newest release has sent an evacuation alert to an entire floor. Nobody on that floor can tell whether the alert is a drill.",
+      "scene_summary": "Maya started in customer support, Deniz used to maintain railway signals, and Leila built accessibility tools before joining the release team. Tonight their newest release has sent an evacuation alert to an entire floor. Nobody on that floor can tell whether the alert is a drill.",
+      "choices": [
+        {
+          "text": "Ask Maya what the floor reported",
+          "scene_key": "support"
+        },
+        {
+          "text": "Trace the alert with Deniz",
+          "scene_key": "logs"
+        },
+        {
+          "text": "Check the release dashboard with Leila",
+          "scene_key": "release"
+        }
+      ]
+    },
+    "support": {
+      "text": "Maya plays a support voicemail. The message on the floor display says TEST, but the screen reader announces only EVACUATE. She opens the incident channel so you can share what you found.",
+      "scene_summary": "Maya plays a support voicemail. The message on the floor display says TEST, but the screen reader announces only EVACUATE. She opens the incident channel so you can share what you found.",
+      "choices": [
+        {
+          "text": "Send a correction in both text and audio",
+          "scene_key": "accessible"
+        },
+        {
+          "text": "Compare the alert with the system logs",
+          "scene_key": "logs"
+        }
+      ]
+    },
+    "logs": {
+      "text": "Deniz shows you two entries with the same identifier. A rehearsal alert was copied into the live queue during a retry. The monitoring dashboard shows one alert even though the queue delivered two.",
+      "scene_summary": "Deniz shows you two entries with the same identifier. A rehearsal alert was copied into the live queue during a retry. The monitoring dashboard shows one alert even though the queue delivered two.",
+      "choices": [
+        {
+          "text": "Pause the live queue and isolate the rehearsal source",
+          "scene_key": "isolate"
+        },
+        {
+          "text": "Ask Leila how to contain it without silencing real alerts",
+          "scene_key": "release"
+        }
+      ]
+    },
+    "release": {
+      "text": "Leila discovers that the old release also mixes the rehearsal and live queues. A rollback alone would leave the unsafe route open. She can deploy a targeted separation after checking a real test alert.",
+      "scene_summary": "Leila discovers that the old release also mixes the rehearsal and live queues. A rollback alone would leave the unsafe route open. She can deploy a targeted separation after checking a real test alert.",
+      "choices": [
+        {
+          "text": "Verify the separated queues together",
+          "scene_key": "verified"
+        },
+        {
+          "text": "Pause the live queue first",
+          "scene_key": "isolate"
+        }
+      ]
+    },
+    "accessible": {
+      "text": "The correction reaches the display and the screen reader. Maya confirms the floor has received it. The team now has time to verify the route that allowed the rehearsal message to escape.",
+      "scene_summary": "The correction reaches the display and the screen reader. Maya confirms the floor has received it. The team now has time to verify the route that allowed the rehearsal message to escape.",
+      "choices": [
+        {
+          "text": "Verify the separated queues",
+          "scene_key": "verified"
+        }
+      ]
+    },
+    "isolate": {
+      "text": "The queue is paused and the rehearsal message stops repeating. Deniz reminds you that the pause also holds legitimate alerts. The team switches the floor to its staffed backup channel until the fix is verified.",
+      "scene_summary": "The queue is paused and the rehearsal message stops repeating. Deniz reminds you that the pause also holds legitimate alerts. The team switches the floor to its staffed backup channel until the fix is verified.",
+      "choices": [
+        {
+          "text": "Test the live and rehearsal routes independently",
+          "scene_key": "verified"
+        }
+      ]
+    },
+    "verified": {
+      "text": "The rehearsal alert stays in the sandbox. A separate live test reaches the staffed desk in both text and audio. The team reopens the verified route and adds a regression check for the next release.",
+      "scene_summary": "The rehearsal alert stays in the sandbox. A separate live test reaches the staffed desk in both text and audio. The team reopens the verified route and adds a regression check for the next release.",
+      "choices": [
+        {
+          "text": "Write the incident handoff with the team",
+          "scene_key": "handoff"
+        }
+      ]
+    },
+    "handoff": {
+      "text": "In the handoff, Maya records the floor's experience, Deniz documents the duplicate identifier, and Leila adds the release check. Your first shift ends with a safer alert system and three names you now know for a reason.",
+      "scene_summary": "In the handoff, Maya records the floor's experience, Deniz documents the duplicate identifier, and Leila adds the release check. Your first shift ends with a safer alert system and three names you now know for a reason.",
+      "choices": [
+        {
+          "text": "Generate an optional AI epilogue",
+          "scene_key": "ai_epilogue"
+        }
+      ]
+    }
+  }
+}
